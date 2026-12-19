@@ -1,0 +1,79 @@
+python3 code/resources.py --plots
+Exact scaling diagram: 10100 values checked with rational arithmetic.
+Gate budgets: exact and finite intervals checked at 801 points.
+Figure 1, m=20: 524288 3072 380
+Figure 3, beta=0.4, lambda=0.18: exponent 0.13, d=2
+
+python3 code/check_geometry.py
+All changes of local Pauli labels at a CNOT and both anticommuting sets verified.
+All 27 product-basis cases checked, including the four saturated transitions.
+Spectral checks on 812 exact matrices, plus shifts, rescalings and projectors.
+Component radius checked by exhaustive minimization on 22082 interleavings through length 10.
+
+python3 code/tradeoff.py
+Conditional phase, m=20. Counts from gates: [524288, 3072, 380]
+Conditional phase, all p through m=8. Columns 43008, worst error 1.16e-14
+Fixed topology and displacement verified across three stages.
+Certified masks on the first stage of a 16-qubit circuit.
+Identity on intervals below tolerance passed on 320 columns.
+
+python3 code/budget_plot.py
+Budget plot, explicit (non-Clifford, CNOT) pairs: [(0, 524288), (6, 262150), (32, 65604), (48, 16516), (64, 4292), (80, 1284), (96, 580), (112, 452), (128, 468)]
+At 500 CNOTs the necessary budget is 17
+
+python3 code/check_endpoints.py
+CNOT counts match all three programs for m=2..10.
+Full-unitary endpoint checks: 5 programs x 26 angles, Frobenius error <= 1e-12.
+
+python3 code/check_thresholds.py
+Large gate budgets and tiny tolerances passed.
+Thresholds verified through order 32. At m=40, alpha=0.2 gives order 5 and 77 CNOTs as a lower bound.
+
+python3 code/check_packed.py
+Schedule, budgets, CNOTs and matrix counts verified for j = 0,...,32.
+Predicate truth tables: 349520 words.
+m=20, t0=112, removed=14, CNOTs=452
+m=20, t0=128, removed=16, CNOTs=468
+Packed two-stage schedule and displacement passed with a certified mask list.
+Rotated control blocks through order six: 576 columns.
+Packed circuits through m=9. Columns 4800, worst error 3.5e-14
+Order-ten excitation: 490 CNOTs, 112 non-Cliffords at zero.
+Packed excitation basis change: 320 columns on six and eight qubits.
+
+python3 code/verify.py 1 2 3 4 5
+n=1  4 exact columns  2 CNOTs
+n=2  16 exact columns  12 CNOTs
+n=3  64 exact columns  40 CNOTs
+n=4  256 exact columns  140 CNOTs
+n=5  1024 exact columns  528 CNOTs
+
+python3 code/hierarchy.py
+n=1 d=1 CNOTs=4
+n=2 d=1 CNOTs=14
+n=2 d=2 CNOTs=18
+n=2 d=3 CNOTs=26
+n=3 d=1 CNOTs=42
+n=3 d=2 CNOTs=34
+n=3 d=3 CNOTs=42
+n=3 d=4 CNOTs=50
+n=3 d=5 CNOTs=66
+n=4 d=1 CNOTs=142
+n=4 d=2 CNOTs=62
+n=4 d=3 CNOTs=62
+n=4 d=4 CNOTs=70
+n=4 d=5 CNOTs=86
+n=4 d=6 CNOTs=102
+n=4 d=7 CNOTs=118
+128 circuits, 17312 columns, max column error 1.91e-14
+
+python3 code/sampled.py
+Biased lists passed on 560 columns. Largest column error 0.3473.
+n=6 d=2 epsilon=0.1 masks=1397 bias=0.103794 limit=0.113581
+
+python3 code/selective.py
+Selective phase through m=7. Columns 3048, worst error 1.45e-14
+
+python3 code/variational_update.py
+210 circuits through m=8, maximum state or energy error 5.54e-15
+Identity on every column through m=5. Gate counts, fixed topologies and tangent supports passed.
+

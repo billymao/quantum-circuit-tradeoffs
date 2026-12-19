@@ -1,0 +1,47 @@
+\begin{tikzpicture}[font=\sffamily\footnotesize,ink]
+\input{figures/budget_points.tex}
+\begin{scope}[x=.048cm,y=.25cm]
+\node[anchor=west,font=\sffamily\bfseries\small] at (-17,21.5) {(a) \quad 20 qubits, linear controls};
+\foreach \y in {4,8,12,16,20}{
+ \draw[grid] (0,\y)--(128,\y);
+ \node[left] at (0,\y) {$2^{\y}$};}
+\foreach \x in {0,16,32,48,64,80,96,112,128}
+ \node[below] at (\x,3.8) {\x};
+\draw (0,20)--(0,4)--(128,4);
+\draw[ink,densely dashed] (0,8.96578)--(128,8.96578);
+\draw[amber,line width=.9pt] plot coordinates {\necessary};
+\draw[sea,line width=.95pt] plot coordinates {\feasible};
+\foreach \x/\y in \candidates
+ \node[circle,fill=sea,draw=white,inner sep=1.6pt] at (\x,\y) {};
+\node[sea,fill=white,inner sep=1pt] at (92,18.3) {Explicit circuits};
+\draw[sea] (86,17.4)--(68,12.07);
+\node[amber,fill=white,inner sep=1pt] at (47,6.45) {Necessary};
+\draw[amber] (47,5.75)--(47,4.25);
+\node[anchor=west,fill=white,inner sep=1pt] at (21,9) {500 CNOTs};
+\draw[ink] (112,9.3)--(112,12.1);
+\node[fill=white,inner sep=1pt] at (110,12.95) {$(112,452)$};
+\node[rotate=90] at (-17,12) {CNOT count $k$};
+\node at (64,1.35) {Non-Clifford budget $t$ at zero};
+\end{scope}
+\begin{scope}[xshift=8.95cm,yshift=1cm,x=.77cm,y=4cm]
+\node[anchor=west,font=\sffamily\bfseries\small] at (-1,1.094) {(b) \quad Exact synthesis, $\alpha>1/2$};
+\fill[sky!13] (0,1)--(8,0)--(\threshold,0)--cycle;
+\foreach \y/\s in {0/0,.25/0.25,.5/0.5,.75/0.75,1/1}{
+ \draw[grid] (0,\y)--(8,\y);
+ \node[left] at (0,\y) {\s};}
+\foreach \x in {0,1,2,3,4,5,6,7,8} \node[below] at (\x,-.013) {\x};
+\draw (0,1)--(0,0)--(8,0);
+\draw[amber,line width=1.1pt] plot coordinates {\loweredge};
+\draw[sea,line width=1.1pt] plot coordinates {\upperedge};
+\draw[sky,line width=.95pt,densely dashed] (0,1)--({2*\threshold},0);
+\node[sea,fill=white,inner sep=1pt] at (5.55,.81) {Construction};
+\draw[sea] (5.55,.75)--(4,.5);
+\node[ink] at (3.4,.285) {Open interval};
+\draw[amber] (.91,.28)--(.91,.12)--(2.7,.12);
+\node[amber,anchor=west,inner sep=1pt] at (2.7,.12) {General bound};
+\draw[sky] (1.12,.556)--(1.46,.57);
+\node[sky,anchor=west,inner sep=1pt] at (1.46,.57) {Structured};
+\node[rotate=90] at (-1.22,.5) {CNOT exponent};
+\node at (4,-.165) {Non-Clifford budget per qubit $\tau$};
+\end{scope}
+\end{tikzpicture}%

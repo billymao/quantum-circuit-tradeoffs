@@ -1,0 +1,47 @@
+\begin{tikzpicture}[font=\sffamily\footnotesize,ink]
+\input{figures/envelope.tex}
+\begin{scope}[x=12.4cm,y=7.8cm]
+\node[anchor=west,font=\sffamily\bfseries\small] at (-.074,.551) {(a) \quad Order setting the minimum cost};
+\fill[light] (0,0) rectangle (.5,.5);
+\fill[sea!35] (0,0)--(.5,.5)--(.5,0)--cycle;
+\fill[sea!80!ink] (0,0)--(.5,{.5*12/19})--(.5,0)--cycle;
+\fill[amber!78] (0,0)--(.5,{.5*6/11})--(.5,0)--cycle;
+\fill[sky] (0,0)--(.5,.2)--(.5,0)--cycle;
+\foreach \a in {.4,6/11,12/19,1}
+ \draw[white,line width=.6pt] (0,0)--(.5,{.5*\a});
+\draw[white,opacity=.48] (.4,0)--(.4,.5);
+\draw[ink,semithick,dashed] (.4,0)--(.4,.5);
+\node[fill=ink,draw=white,circle,inner sep=2.2pt] at (.4,.18) {};
+\node[align=center] at (.143,.374) {Subexponential\\$R=0$};
+\node[white] at (.299,.065) {$d=1$};
+\node[rotate=16.5] at (.303,.143) {$d=2$};
+\node[white,rotate=20] at (.459,.270) {$d=3$};
+\node[rotate=26] at (.303,.240) {$d\ge4$};
+\draw[ink,thin] (0,0) rectangle (.5,.5);
+\foreach \x in {0,0.1,0.2,0.3,0.4,0.5}{
+ \node[below] at (\x,-.006) {\x};
+ \node[left] at (0,\x) {\x};}
+\node[rotate=90] at (-.064,.25) {Sensitivity exponent $\lambda$};
+\node at (.25,-.078) {Accuracy exponent $\beta$};
+\end{scope}
+\begin{scope}[xshift=8.95cm,x=15.5cm,y=4.875cm]
+\node[anchor=west,font=\sffamily\bfseries\small] at (-.059,.882) {(b) \quad Minimum exponent at $\beta=0.4$};
+\foreach \y in {0,0.2,0.4,0.6,0.8}{
+ \draw[grid] (0,\y)--(.4,\y);
+ \node[left] at (0,\y) {\y};}
+\foreach \x in {0,0.1,0.2,0.3,0.4}
+ \node[below] at (\x,-.01) {\x};
+\fill[white] (.28,.43) rectangle (.397,.8);
+\draw (0,.8)--(0,0)--(.4,0);
+\foreach \d/\c in {1/sky,2/amber,3/sea,4/ink!45}{
+ \draw[\c,line width=1.2pt,dashed] (0,{.8/\d})--({.4*\d/(\d+1)},0);
+ \draw[\c,line width=1.2pt,dashed] (.287,{.855-.092*\d})--(.316,{.855-.092*\d});
+ \node[anchor=west] at (.319,{.855-.092*\d}) {$d=\d$};}
+\draw[ink,line width=1.15pt] plot coordinates {\envelope};
+\draw[ink] (.18,.13)--(.208,.335)--(.235,.335);
+\node[align=left,anchor=west] at (.236,.335) {$\lambda=0.18$\\$R=0.13$};
+\node[fill=ink,draw=white,circle,inner sep=2.2pt] at (.18,.13) {};
+\node[rotate=90] at (-.051,.4) {CNOT exponent $R$};
+\node at (.2,-.125) {Sensitivity exponent $\lambda$};
+\end{scope}
+\end{tikzpicture}%

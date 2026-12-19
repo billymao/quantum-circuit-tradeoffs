@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+figures/preview.aux
+figures/preview.bbl
+figures/preview.blg
+figures/preview.log
+figures/preview.out
+figures/preview.pdf

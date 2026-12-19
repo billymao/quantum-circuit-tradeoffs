@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1.025cm,y=-.62cm,font=\sffamily\footnotesize,ink,
+ ga/.style={inner sep=1pt,draw=sea,text=sea,fill=light,minimum width=9.3mm,minimum height=5.4mm,rounded corners=1.5pt,line width=.65pt},
+ gb/.style={ga,draw=amber,text=amber,fill=amber!5},
+ gw/.style={ga,draw=ink,text=ink,fill=white,minimum width=9mm}]
+\foreach \y/\s in {0/{Group 1},1/{Group 2},2/{Target}}{
+ \node[anchor=east] at (.23,\y) {\s};
+ \draw[line width=.56pt] (.25,\y)--(6.75,\y);}
+\foreach \x/\y/\s/\c in {2/1/{$e^{ivY}$}/gb,3/0/{$e^{iuX}$}/ga,4/1/{$e^{-ivY}$}/gb,5/0/{$e^{-iuX}$}/ga}{
+ \draw[line width=.63pt] (\x,\y)--(\x,2);
+ \draw[line width=.86pt,fill=white] (\x,\y) circle(2.6pt);
+ \node[\c] at (\x,2) {\s};}
+\node[gw] at (1,2) {$W^\dagger$};
+\node[gw] at (6,2) {$W$};
+\end{tikzpicture}%
